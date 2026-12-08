@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi-AdBlock — Network DNS Sinkhole</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Pi-AdBlock</h1>
+        <p class="subtitle">Network-wide DNS Ad Blocker • Set Router/Device DNS to <strong id="dns-ip">127.0.0.1</strong></p>
+      </div>
+      <div class="actions">
+        <span class="badge" id="status-badge">Checking...</span>
+        <button class="btn primary" id="btn-toggle">Enable</button>
+        <button class="btn" id="btn-pause">Pause 5m</button>
+        <button class="btn" id="btn-update">Update Lists</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="label">Total Queries</span>
+        <span class="value" id="stat-total">0</span>
+      </div>
+      <div class="stat-card red">
+        <span class="label">Queries Blocked</span>
+        <span class="value" id="stat-blocked">0</span>
+      </div>
+      <div class="stat-card blue">
+        <span class="label">Percent Blocked</span>
+        <span class="value" id="stat-percent">0%</span>
+      </div>
+      <div class="stat-card green">
+        <span class="label">Domains on Blocklist</span>
+        <span class="value" id="stat-domains">0</span>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h2>Upstream DNS &amp; Blocklists</h2>
+        <select id="upstream-select" class="input">
+          <option value="cloudflare">Cloudflare (1.1.1.1)</option>
+          <option value="quad9">Quad9 Security (9.9.9.9)</option>
+          <option value="google">Google DNS (8.8.8.8)</option>
+          <option value="adguard">AdGuard DNS (94.140.14.14)</option>
+        </select>
+        <div id="lists-wrap" class="lists-wrap"></div>
+        <div class="inline-row" style="margin-top: 12px;">
+          <input type="text" id="custom-list-name" class="input" placeholder="List name">
+          <input type="url" id="custom-list-url" class="input" placeholder="https://.../hosts.txt">
+          <button class="btn" id="btn-add-list">Add</button>
+        </div>
+        <p class="hint" id="last-updated">Last updated: Never</p>
+      </div>
+
+      <div class="panel">
+        <h2>Custom Domain Rules</h2>
+        <div class="inline-row">
+          <input type="text" id="domain-input" class="input" placeholder="e.g. ads.example.com">
+          <button class="btn" id="btn-allow">Allow</button>
+          <button class="btn danger" id="btn-block">Block</button>
+        </div>
+        <div id="rules-wrap" class="rules-wrap"></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h2>Top Blocked Domains</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Domain</th><th>Hits</th></tr></thead>
+            <tbody id="top-blocked"><tr><td colspan="2">No blocked queries yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Recent DNS Query Log</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time</th><th>Domain</th><th>Status</th><th>Rule</th></tr></thead>
+            <tbody id="recent-queries"><tr><td colspan="4">No DNS queries logged yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
